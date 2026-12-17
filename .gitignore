@@ -1,0 +1,16 @@
+node_modules
+.env
+.env.local
+.env.*.local
+.turbo
+coverage
+build
+dist
+.output
+.nuxt
+.astro
+.data
+*.sqlite3
+*.log
+.DS_Store
+*.pem

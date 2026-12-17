@@ -1,0 +1,328 @@
+{
+  "MessageCodes": {
+    "M_ACCOUNT_DELETED": "Account successfully deleted, redirecting to login",
+    "M_AUTH_ACTIVATE_ACCOUNT": "Account activated successfully. You can now log in.",
+    "M_AUTH_ACTIVATE_ACCOUNT_REQUEST": "Activation email resent. Please check your inbox.",
+    "M_AUTH_LOGIN": "Login successful",
+    "M_AUTH_LOGOUT": "Logged out successfully",
+    "M_AUTH_REGISTER": "Registration successful. Please check your email to activate your account.",
+    "M_AUTH_RESET_PASSWORD_REQUEST": "Password reset email sent. Please check your inbox.",
+    "M_AUTH_UPDATE_PASSWORD": "Password updated successfully. Redirecting to login...",
+    "M_AUTH_VALIDATE_PASSWORD_RESET": "Password reset token is valid.",
+    "M_EMAIL_CHANGE_CONFIRMED": "Your new email address is confirmed.",
+    "M_EMAIL_VERIFICATION_SENT": "Verification email sent. Please check your inbox to confirm your new email.",
+    "M_HEALTH_OK": "The API is healthy.",
+    "M_INBOX_FETCHED": "Notifications loaded.",
+    "M_INBOX_MARKED_ALL_READ": "All notifications marked as read.",
+    "M_INBOX_MARKED_READ": "Notification marked as read.",
+    "M_NOTIFICATIONS_FETCHED": "Notification preferences loaded.",
+    "M_NOTIFICATIONS_UPDATED": "Notification preferences updated successfully.",
+    "M_PASSWORD_UPDATED": "Password updated successfully.",
+    "M_PROFILE_UPDATED": "Profile updated successfully.",
+    "M_USER_SHOW": "Account details loaded."
+  },
+  "ErrorCodes": {
+    "E_ACCOUNT_CLOSURE_FAILED": "We could not finish closing your account, so nothing was deleted. Please try again later.",
+    "E_ACCOUNT_UNVERIFIED": "Account not verified. Check your inbox for the verification email.",
+    "E_EMAIL_EXISTS": "An account with this email already exists.",
+    "E_FORBIDDEN": "You don't have permission to perform this action.",
+    "E_INVALID_CREDENTIALS": "Invalid email or password.",
+    "E_INVALID_PASSWORD": "The password you entered is incorrect.",
+    "E_INVALID_TOKEN": "Invalid or missing token.",
+    "E_NOTIFICATION_NOT_FOUND": "This notification no longer exists.",
+    "E_NOT_FOUND": "We could not find what you were looking for.",
+    "E_PAYLOAD_TOO_LARGE": "Submission payload exceeds the maximum allowed size.",
+    "E_SAME_EMAIL": "New email cannot be the same as your current email.",
+    "E_SESSION_EXPIRED": "Your session has expired. Please log in again.",
+    "E_TOO_MANY_ATTEMPTS": "Too many login attempts. Please try again later.",
+    "E_TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+    "E_UNAUTHENTICATED": "You are not logged in.",
+    "E_VALIDATION_ERROR": "Please check your input and try again.",
+    "E_SERVER_ERROR": "Something went wrong. Please try again later."
+  },
+  "formFieldValidation": {
+    "invalidEmail": "Must be a valid email",
+    "required": "This field is required",
+    "invalidPassword": "At least 8 chars with one lowercase, one uppercase, and one digit",
+    "shortPassword": "Password is too short",
+    "max": "This field has too many characters",
+    "passwordsMismatch": "Passwords do not match",
+    "invalidName": "Name can only contain letters, spaces, hyphens, apostrophes, and periods",
+    "url": "Must be a valid URL"
+  },
+  "statusPage": {
+    "400": {
+      "title": "Bad Request",
+      "description": "The request could not be understood."
+    },
+    "401": {
+      "title": "Unauthorized",
+      "description": "You need to be logged in to access this page."
+    },
+    "403": {
+      "title": "Forbidden",
+      "description": "You don't have permission to access this resource."
+    },
+    "404": {
+      "title": "Not Found",
+      "description": "The page you're looking for doesn't exist."
+    },
+    "500": {
+      "title": "Server Error",
+      "description": "Something went wrong on our end."
+    },
+    "503": {
+      "title": "Service Unavailable",
+      "description": "The service is temporarily unavailable."
+    },
+    "email-verified": {
+      "title": "Email Verified",
+      "description": "Your email has been successfully verified."
+    },
+    "verify-email": {
+      "title": "Email Not Verified",
+      "description": "Your needs to be verified before you can login, We have resent the activation email in case you did not receive it, make sure to please check your spam. This helps us keep your account secure."
+    },
+    "email-sent": {
+      "title": "Check Your Email",
+      "description": "We\"ve sent you a verification email."
+    },
+    "password-reset": {
+      "title": "Password Reset",
+      "description": "Your password has been successfully reset."
+    },
+    "account-created": {
+      "title": "Account Created",
+      "description": "Your account has been created successfully."
+    },
+    "action": "Go Home"
+  },
+  "loginPage": {
+    "title": "Login to your account",
+    "form": {
+      "email": {
+        "label": "Email",
+        "placeholder": "me{'@'}example.com"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "123456789",
+        "forgotPassword": "Forgot your password?"
+      },
+      "submit": {
+        "label": "Login",
+        "loading": "Logging in..."
+      }
+    },
+    "createAccountLink": "Don't have an account ? Create one here."
+  },
+  "signupPage": {
+    "title": "Welcome, start by creating your account",
+    "form": {
+      "firstName": {
+        "label": "First Name",
+        "placeholder": "John"
+      },
+      "lastName": {
+        "label": "Last Name",
+        "placeholder": "Doe"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "me{'@'}example.com"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "123456789"
+      },
+      "password_confirmation": {
+        "label": "Confirm Password",
+        "placeholder": "123456789"
+      },
+      "submit": {
+        "label": "Sign Up",
+        "loading": "Creating account..."
+      }
+    },
+    "loginLink": "Already have an account? Log in.",
+    "success": {
+      "title": "Check your inbox",
+      "description": "We sent an activation link to {email}. Open it to activate your account."
+    }
+  },
+  "forgotPasswordPage": {
+    "title": "Forgot your password?",
+    "subtitle": "Enter your email to help us verify your account first",
+    "form": {
+      "email": {
+        "label": "Email",
+        "placeholder": "me{'@'}example.com"
+      },
+      "submit": {
+        "label": "Reset my password",
+        "loading": "Checking your account..."
+      }
+    },
+    "backToLoginLink": "Back to login"
+  },
+  "resetPasswordPage": {
+    "title": "Update your password",
+    "loading": "Please be patient while we verify this link...",
+    "requestNewLink": "Request a new reset link",
+    "form": {
+      "password": {
+        "label": "Password",
+        "placeholder": "123456789"
+      },
+      "password_confirmation": {
+        "label": "Confirm Password",
+        "placeholder": "123456789"
+      },
+      "submit": {
+        "label": "Update my password",
+        "loading": "Updating your password..."
+      }
+    }
+  },
+  "activatePage": {
+    "loading": "Activating your account...",
+    "successTitle": "Your account is active",
+    "errorTitle": "We could not activate your account",
+    "loginLink": "Go to login"
+  },
+  "confirmEmailPage": {
+    "loading": "Confirming your new email address...",
+    "successTitle": "Email address changed",
+    "errorTitle": "We could not confirm this link",
+    "continueLink": "Continue"
+  },
+  "dashboardPage": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}.",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "This is where your POC features will appear."
+  },
+  "profilePage": {
+    "title": "Account Settings",
+    "form": {
+      "avatar": {
+        "maxSize": "File must be less than 1MB",
+        "invalidType": "File must be a JPG or PNG"
+      },
+      "displayPicture": {
+        "label": "Display Picture",
+        "hint": ""
+      },
+      "firstName": {
+        "label": "First Name"
+      },
+      "lastName": {
+        "label": "Last Name"
+      },
+      "submit": {
+        "label": "Save Changes",
+        "loading": "Saving..."
+      }
+    },
+    "heading": "Profile",
+    "description": "Manage your personal information and profile picture.",
+    "avatarHint": "JPG or PNG, max 1MB.",
+    "personal": {
+      "title": "Personal information",
+      "description": "Your name as it appears on the platform."
+    },
+    "changeEmail": {
+      "title": "Email address",
+      "current": "You sign in and receive notifications at {email}.",
+      "description": "We send a confirmation link to the new address. Your current address keeps working until you open it.",
+      "label": "New email address",
+      "currentPassword": "Current password",
+      "submit": "Change email",
+      "saving": "Sending...",
+      "socialLogin": "Your email address comes from the account you signed up with and cannot be changed here.",
+      "pending": {
+        "title": "Waiting for confirmation",
+        "description": "Open the link we sent to {pendingEmail} within 2 hours to finish the change. Until then you keep signing in with {email}. To use a different address, request the change again."
+      }
+    }
+  },
+  "securityPage": {
+    "title": "Account Settings",
+    "deleteAccount": {
+      "title": "Delete Account",
+      "description": "Once you delete your account, there is no going back. Please be certain.",
+      "action": "Delete Account",
+      "dialog": {
+        "title": "Are you absolutely sure?",
+        "description": "This action cannot be undone. This will permanently delete your account and remove all of your data from our servers.",
+        "password": "Enter your password to confirm",
+        "cancel": "Cancel",
+        "confirm": "Delete Account"
+      }
+    },
+    "heading": "Security",
+    "description": "Manage your password and account security settings.",
+    "changePassword": {
+      "title": "Change password",
+      "description": "Update your account password.",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "submit": "Update Password",
+      "saving": "Saving..."
+    }
+  },
+  "notificationsSettingsPage": {
+    "title": "Account Settings",
+    "emailMarketing": {
+      "title": "Marketing Emails",
+      "description": "Receive emails about new features, promotions, and offers"
+    },
+    "emailProductUpdates": {
+      "title": "Product Updates",
+      "description": "Get notified about product updates and improvements"
+    },
+    "emailSecurityAlerts": {
+      "title": "Security Alerts",
+      "description": "Receive important security notifications about your account"
+    },
+    "emailWeeklyDigest": {
+      "title": "Weekly Digest",
+      "description": "Receive a weekly summary of your activity and insights"
+    },
+    "form": {
+      "submit": {
+        "label": "Save Changes",
+        "loading": "Saving..."
+      }
+    },
+    "heading": "Notifications",
+    "description": "Choose which emails you receive from us."
+  },
+  "navUser": {
+    "account": "Account",
+    "logout": "Log out",
+    "notifications": "Notifications"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "home": "Home"
+  },
+  "accountNavigation": {
+    "profile": "Profile",
+    "security": "Security",
+    "notifications": "Notifications"
+  },
+  "dataTables": {
+    "dropdown": {
+      "buttonLabel": "Open Menu",
+      "label": "Actions",
+      "copyId": "Copy ID",
+      "idCopied": "Submission ID copied to clipboard"
+    },
+    "filterPlaceholder": "Filter Forms by name",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
+  }
+}

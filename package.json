@@ -1,0 +1,42 @@
+{
+  "name": "poc-starter",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,vue,md}\"",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test:unit",
+    "db:seed": "npm run db:seed --workspace=api"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "turbo": "^2.11.11",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "npm@11.19.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "allowScripts": {
+    "@swc/core": true,
+    "better-sqlite3": true,
+    "esbuild": true,
+    "fsevents": true
+  },
+  "overrides": {
+    "@adonisjs/http-transformers": "2.3.1",
+    "@adonisjs/lucid": "22.4.2",
+    "vite": "^8.3.6",
+    "@vee-validate/zod": {
+      "zod": "^4.6.7"
+    }
+  }
+}
