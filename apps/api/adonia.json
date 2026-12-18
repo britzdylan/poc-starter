@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/adonia/schema/adonia.schema.json",
   "registry": "bundled",
-  "ref": "0.3.0",
+  "ref": "0.4.0",
   "paths": {
     "modules": "modules",
     "models": "app/models",
