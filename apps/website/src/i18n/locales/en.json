@@ -1,0 +1,17 @@
+{
+  "site": {
+    "name": "POC",
+    "description": "A proof of concept.",
+    "copyright": "© {year} {name}"
+  },
+  "nav": {
+    "login": "Log in",
+    "getStarted": "Get started"
+  },
+  "home": {
+    "title": "POC",
+    "headline": "Replace this with the POC's headline.",
+    "lead": "Swap this placeholder for a suitable free template when the POC needs a marketing site.",
+    "cta": "Get started"
+  }
+}

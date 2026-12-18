@@ -94,7 +94,7 @@ Scope to one workspace with `npx turbo run <task> --filter=api` (names: `api`, `
 - Never read or print `.env` files. Use `.env.example` to see which variables exist.
 - Never copy a credential into code or docs.
 - No comments in `.ts`, `.vue` or `.astro` files, including JSDoc and template comments. Tool directives (`eslint-disable`, `@ts-expect-error` and the like) are allowed. `poc/no-comments` enforces this; `eslint --fix` removes them. Vendored `apps/api/modules/`, `apps/portal/app/components/ui/` and generated `.adonisjs/` are excluded.
-- User-facing strings in the portal and website go through i18n.
+- i18n is on in every frontend app (portal and website), English only for now. No user-facing string is written in a template or script; it is a key in the app's `en.json`. Adding a language later means adding a locale file and a locale entry, nothing else.
 - A type used by both the API and the portal belongs in `packages/types`.
 - Paths are defined once in `packages/constants` (`ROUTE_MAP` for the API, `PAGE_MAP` for portal pages that emails link to).
 - Line endings are LF (`.gitattributes`).

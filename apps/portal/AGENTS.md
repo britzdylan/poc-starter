@@ -160,6 +160,8 @@ else toast.error(t(`ErrorCodes.${message}`))
 
 ### i18n and routing
 
+`@nuxtjs/i18n` is always on, English only for now (`locales: [en]`, `strategy: 'prefix_except_default'`, `customRoutes: 'meta'`). A second language is a new locale entry and file, with no code changes.
+
 - No user-facing string in a template or script; keys are nested by page, then element. Interpolate with named params.
 - Each page declares its path in `definePageMeta({ i18n: { paths: { en: '/path' } } })`. Paths that emails link to must match `PAGE_MAP` in `@poc/constants`.
 - Link with `<NuxtLinkLocale to="route-name">`; navigate with `navigateTo(localePath({ name, params }))`.
