@@ -2,6 +2,87 @@
 
 A Turborepo monorepo for building proof-of-concept products fast. It is the template the `poc-builder` plugin clones for every POC. Its architecture is taken from FormWire.
 
+## How the AGENTS.md files are split
+
+- **This file** describes the product (the Product section) and the workspace as a whole: how the apps fit together, setup, and the rules every app follows. The Product section is kept current by whoever builds features: update it in the same change that adds or removes a feature, role, screen, endpoint, table, notification or external service.
+- **`apps/*/AGENTS.md`** hold one app's architecture, coding standards and rules, and nothing about the product. They never list the product's features, screens, endpoints or tables. Change one only when that app's architecture, standards or rules change (for example a new Adonia module adds adapters to the API's contract table).
+
+## Product
+
+Starter template: there is no product yet. When a POC is built from it, replace this section's content with the product as built, from its spec; keep the headings.
+
+### Overview
+
+What the product is, who it is for and the problem it solves, in a few sentences. For the starter: a signed-in account area with nothing product-specific in it.
+
+### Users and roles
+
+- **User:** anyone who signs up and activates their email. The starter has no other role and no admin.
+
+### Features
+
+| Feature                                                                              | Where                                                                                                                  |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Sign up, email activation (resend), log in, log out                                  | API `auth/*`, portal `auth/*`                                                                                          |
+| Forgot / reset password by email link                                                | API `auth/password/*`, portal `auth/forgot-password`, `auth/reset-password/[token]`                                    |
+| Profile name and avatar photo                                                        | API `account/profile`, `account/avatar`, portal `account/profile`                                                      |
+| Change email (confirmed by link to the new address), change password, delete account | API `account/email*`, `account/password`, `DELETE account`, portal `account/security`, `account/confirm-email/[token]` |
+| Email preferences (marketing, product updates, security alerts, weekly digest)       | API `account/notifications`, portal `account/notifications`                                                            |
+| In-app inbox with unread badge, mark read / mark all read                            | API `account/inbox*`, portal header bell                                                                               |
+| Dashboard                                                                            | portal `index.vue` (placeholder)                                                                                       |
+| Marketing site                                                                       | `apps/website` (placeholder)                                                                                           |
+
+### API endpoints
+
+All under `/api`, paths from `ROUTE_MAP`:
+
+- `auth/*` (public, `authLimiter`): register, login, activate, resend activation, forgot / validate / reset password. `DELETE auth/logout` and `GET auth/me` need a session.
+- `account/*` (session + `accountLimiter`): profile, avatar, email change, password change, email preferences, delete account, inbox (list, mark one read, mark all read). `POST account/email/confirm` is public with `authLimiter`.
+- `GET health`.
+
+### Screens
+
+- Portal `auth/`: login, signup, activate/[token], forgot-password, reset-password/[token].
+- Portal `account/`: profile, security, notifications, confirm-email/[token].
+- Portal `index.vue`: dashboard placeholder. `status/[code].vue`: error page. Header: notification bell.
+- Website `/`: placeholder home page.
+
+### Data model
+
+| Table             | Holds                                                                                                                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`           | first and last name, email, auth method, password hash, email verification token and verified date, pending email, avatar key, email preference flags (`creem_customer_id` is reserved for billing, unused) |
+| `password_resets` | encrypted reset tokens with expiry                                                                                                                                                                          |
+| `notifications`   | in-app inbox items per user, read state                                                                                                                                                                     |
+| `rate_limits`     | limiter counters                                                                                                                                                                                            |
+
+### Notifications
+
+| Type                   | Channels                   | Sent when                  |
+| ---------------------- | -------------------------- | -------------------------- |
+| `verify_email`         | email                      | sign up, resend activation |
+| `welcome`              | inbox                      | account activated          |
+| `reset_password`       | email                      | password reset requested   |
+| `password_changed`     | email, inbox               | password reset or changed  |
+| `confirm_email_change` | email (to the new address) | email change requested     |
+| `email_changed`        | inbox                      | email change confirmed     |
+| `account_closed`       | email                      | account deleted            |
+
+### External services
+
+| Service      | Local stand-in                      | Real provider switch                        |
+| ------------ | ----------------------------------- | ------------------------------------------- |
+| Email (SMTP) | `apps/mailbox`                      | `SMTP_HOST`, `SMTP_PORT` in `apps/api/.env` |
+| File storage | drive `fs` disk, `apps/api/storage` | not wired (fs only)                         |
+
+### Demo accounts
+
+| Email           | Password       | Role |
+| --------------- | -------------- | ---- |
+| `demo@poc.test` | `Password123!` | User |
+
+Defined in `apps/api/database/seed_data/credentials.ts`; `npm run db:seed` creates them.
+
 ## Workspace
 
 npm workspaces + Turborepo, Node 24, npm 11.

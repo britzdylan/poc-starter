@@ -93,16 +93,8 @@ The drive `fs` disk stores under `storage/` and serves it at `/uploads/*` (`conf
 ### Data
 
 - SQLite through Lucid; the schema is the migrations in `database/migrations` (`database/schema.ts` is generated, do not edit it).
-- Tables: `users` (profile, avatar key, email preferences, pending email), `password_resets`, `notifications` (in-app inbox), `rate_limits` (limiter store).
+- The product's tables and what they hold are listed in the root `AGENTS.md` (Product, Data model).
 - `database/seed_data` builds the demo accounts used by both the seeder and the tests.
-
-### Endpoints the starter ships
-
-All under `/api`, paths from `ROUTE_MAP`:
-
-- `auth/*` (public, `authLimiter`): register, login, activate, resend activation, forgot / validate / reset password. `DELETE auth/logout` and `GET auth/me` need a session.
-- `account/*` (session + `accountLimiter`): profile, avatar, email change, password change, email preferences, delete account, inbox (list, mark one read, mark all read). `POST account/email/confirm` is public with `authLimiter`.
-- `GET /api/health`.
 
 ## Layout
 

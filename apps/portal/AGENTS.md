@@ -69,13 +69,6 @@ A feature adds its own prefixed keys in its own `use<Feature>` composable. Add a
 
 `runtimeConfig.public` in `nuxt.config.ts`: `apiUrl` (default `http://localhost:3333/api`), `uploadsUrl` (`http://localhost:3333/uploads`), `websiteUrl` (`http://localhost:4321`). Override at build time with `NUXT_PUBLIC_API_URL`, `NUXT_PUBLIC_UPLOADS_URL`, `NUXT_PUBLIC_WEBSITE_URL`. The API's `PORTAL_URL` and `CORS_ORIGIN` must point back at wherever the portal is served.
 
-### Screens the starter ships
-
-- `auth/`: login, signup, activate/[token], forgot-password, reset-password/[token].
-- `account/`: profile (name, avatar), security (email, password, delete account), notifications (email preferences), confirm-email/[token].
-- `index.vue`: the dashboard placeholder a POC replaces. `status/[code].vue`: error page.
-- Header bell: in-app inbox, refreshed on mount and whenever it opens.
-
 ## Layout
 
 - `app/pages`: file-based routes with typed pages. `auth/*` and the email confirmation page use the `guest` layout; everything else requires a session (`app/middleware/01.auth.global.ts`).
