@@ -19,7 +19,9 @@
     "M_NOTIFICATIONS_UPDATED": "Notification preferences updated successfully.",
     "M_PASSWORD_UPDATED": "Password updated successfully.",
     "M_PROFILE_UPDATED": "Profile updated successfully.",
-    "M_USER_SHOW": "Account details loaded."
+    "M_USER_SHOW": "Account details loaded.",
+    "M_AVATAR_UPDATED": "Profile photo updated.",
+    "M_AVATAR_REMOVED": "Profile photo removed."
   },
   "ErrorCodes": {
     "E_ACCOUNT_CLOSURE_FAILED": "We could not finish closing your account, so nothing was deleted. Please try again later.",
@@ -244,6 +246,11 @@
         "title": "Waiting for confirmation",
         "description": "Open the link we sent to {pendingEmail} within 2 hours to finish the change. Until then you keep signing in with {email}. To use a different address, request the change again."
       }
+    },
+    "avatar": {
+      "title": "Profile photo",
+      "description": "Shown next to your name across the app.",
+      "alt": "Your profile photo"
     }
   },
   "securityPage": {
@@ -324,5 +331,21 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {total}"
+  },
+  "formInputs": {
+    "avatar": {
+      "upload": "Upload photo",
+      "change": "Change photo",
+      "remove": "Remove",
+      "fileTypes": "JPG, PNG or WebP, up to 1 MB."
+    }
+  },
+  "notificationBell": {
+    "label": "Notifications",
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "loading": "Loading…",
+    "empty": "No notifications yet",
+    "unread": "Unread"
   }
 }

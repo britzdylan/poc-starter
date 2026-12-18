@@ -12,6 +12,8 @@ router
 router
   .group(() => {
     router.patch(ROUTE_MAP.Profile, [controllers.Accounts, 'updateProfile']).as('profile.update')
+    router.post(ROUTE_MAP.Avatar, [controllers.Accounts, 'uploadAvatar']).as('avatar.upload')
+    router.delete(ROUTE_MAP.Avatar, [controllers.Accounts, 'removeAvatar']).as('avatar.remove')
     router.post(ROUTE_MAP.ReplaceEmail, [controllers.Accounts, 'replaceEmail']).as('email.replace')
     router
       .post(ROUTE_MAP.ReplacePassword, [controllers.Accounts, 'replacePassword'])

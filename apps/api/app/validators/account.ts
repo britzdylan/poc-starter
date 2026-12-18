@@ -4,7 +4,15 @@ export const updateProfileValidator = vine.create(
   vine.object({
     firstName: vine.string().trim().maxLength(80).optional(),
     lastName: vine.string().trim().maxLength(80).optional(),
-    avatarKey: vine.string().nullable().optional(),
+  })
+)
+
+export const AVATAR_MAX_SIZE = '1mb'
+export const AVATAR_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp']
+
+export const uploadAvatarValidator = vine.create(
+  vine.object({
+    avatar: vine.file({ size: AVATAR_MAX_SIZE, extnames: AVATAR_EXTENSIONS }),
   })
 )
 

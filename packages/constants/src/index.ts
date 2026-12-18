@@ -12,6 +12,7 @@ export const ROUTE_MAP = {
   AuthenticatedUser: '/auth/me',
 
   Profile: '/account/profile',
+  Avatar: '/account/avatar',
   ReplaceEmail: '/account/email',
   ConfirmEmailChange: '/account/email/confirm',
   ReplacePassword: '/account/password',

@@ -5,6 +5,7 @@ import { toast } from 'vue-sonner'
 import type { UpdateProfilePayload } from '@poc/types'
 import AccountNavigation from '~/components/composed/AccountNavigation.vue'
 import ChangeEmailForm from '~/components/composed/ChangeEmailForm.vue'
+import AvatarForm from '~/components/composed/AvatarForm.vue'
 import FormField from '~/components/ui/form-field/FormField.vue'
 
 definePageMeta({
@@ -67,6 +68,8 @@ const onSubmit = handleSubmit(async (values) => {
             </p>
           </div>
         </div>
+
+        <AvatarForm />
 
         <form @submit.prevent="onSubmit">
           <section class="rounded-lg border border-border bg-card p-5">

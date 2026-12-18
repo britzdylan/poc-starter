@@ -28,7 +28,8 @@ node ace db:seed
 - `app/adapters`: implementations of the Adonia contracts (`web_session.ts` is the `SessionManager` backed by the cookie guard).
 - `app/services/*_service.ts`: either the instance of an Adonia service (`auth_service.ts`, `account_service.ts`, `inbox_service.ts`, `notification_service.ts`) or an app service.
 - `app/constants`: `exceptions.ts` and `response_codes.ts` merge the module catalogs with the app's own codes (`defineCodes`).
-- `app/mails`, `app/notifications/registry.ts`: notification content. `app/utils/portal_url.ts`: links into the portal from `PAGE_MAP`.
+- `app/services/avatar_service.ts`: avatar uploads (`POST`/`DELETE /account/avatar`) on the drive `fs` disk. The profile endpoint never accepts an avatar key.
+- `app/mails`, `app/notifications/registry.ts`: notification content. A type with an `app` handler also lands in the in-app inbox; send it with the `'app'` channel. `app/utils/portal_url.ts`: links into the portal from `PAGE_MAP`.
 - `start/routes.ts` and `start/routes/*.ts`: routes. `start/limiter.ts`: rate limiters. `start/events.ts`: listeners. `config/modules.ts`: which events each service namespace may emit.
 - `database/migrations`, `database/factories`, `database/seeders`, `database/seed_data` (shared builders and the demo credentials).
 

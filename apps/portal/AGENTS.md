@@ -18,9 +18,9 @@ npm run build         # nuxt generate to .output/public
 - `app/pages`: file-based routes with typed pages. `auth/*` and the email confirmation page use the `guest` layout; everything else requires a session (`app/middleware/01.auth.global.ts`).
 - `app/components/ui`: shadcn-vue primitives (new-york style, neutral default theme, reka-ui), plus our own form primitives in `form-field` (`FormField`, `PasswordField`, `FormSelect`, `FormCheckbox`, `FormTextArea`, `FormTags`), `field-error` and `table/utils.ts`.
 - `app/components/base`: small reusable pieces with no API access (`Logo`, `NavUser`, `NavMain`, `PageHeader`, `ConfirmDialog`).
-- `app/components/composed`: feature components built from `ui` and `base` (`AppSidebar`, `AccountNavigation`, account forms).
+- `app/components/composed`: feature components built from `ui` and `base` (`AppSidebar`, `AccountNavigation`, account forms, `AvatarForm`, `NotificationBell`). `NotificationBell` sits in the default layout and is the one component that fetches on mount, because no page owns it.
 - `app/composables`: one per API area (`useAuth`, `useAccount`, `useNotifications`), plus `useApi`.
-- `app/lib`: non-reactive helpers (`cn`, `valueUpdater`). `app/utils`: auto-imported helpers (`zodSchema`).
+- `app/lib`: non-reactive helpers (`cn`, `valueUpdater`). `app/utils`: auto-imported helpers (`zodSchema`, `avatarUrl`, `relativeTime`).
 - `app/app.config.ts`: static UI configuration such as the app name, typed in `index.d.ts`.
 - `i18n/locales/en.json`: every user-facing string, including `MessageCodes` and `ErrorCodes` for every API code.
 

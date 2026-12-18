@@ -4,6 +4,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/s
 import { Toaster } from '@/components/ui/sonner'
 import 'vue-sonner/style.css'
 import AppSidebar from '~/components/composed/AppSidebar.vue'
+import NotificationBell from '~/components/composed/NotificationBell.vue'
 </script>
 
 <template>
@@ -17,6 +18,9 @@ import AppSidebar from '~/components/composed/AppSidebar.vue'
         <div class="flex flex-1 items-center gap-2 px-4">
           <SidebarTrigger class="-ml-1" />
           <Separator orientation="vertical" class="mr-2 h-4" />
+          <div class="ml-auto">
+            <NotificationBell />
+          </div>
         </div>
       </header>
       <div class="flex flex-1 flex-col gap-4 p-4">

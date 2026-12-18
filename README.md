@@ -19,8 +19,10 @@ Out of the box you get these flows, working end to end:
 - sign up, then activate by email;
 - log in and log out;
 - forgot password and reset;
-- profile, change email with confirmation, change password, email preferences, delete account;
-- an in-app notification inbox API.
+- profile, profile photo (upload, replace, remove), change email with confirmation, change password, email preferences, delete account;
+- an in-app notification inbox with a bell in the header (welcome, password changed and email changed messages).
+
+Avatars are stored on the drive `fs` disk under `apps/api/storage/avatars/<user id>/` and served at `/uploads`. The portal builds their URLs from `runtimeConfig.public.uploadsUrl`.
 
 ## Setup
 
@@ -46,8 +48,7 @@ npm run test        # API unit + functional tests
 npm run db:seed
 ```
 
-## Pinned versions
+## Versions
 
-- The root `overrides` pin `@adonisjs/lucid` 22.4.2 and `@adonisjs/http-transformers` 2.3.1. Newer versions change the paginator meta type, and the Adonia `api` module provider then fails to typecheck. Remove the pins once Adonia's provider is fixed.
 - `@vee-validate/zod` is overridden to zod 4. The portal wraps it in `app/utils/zodSchema.ts`.
-- The Adonia modules were installed from the adonia repo at commit `78d9dc76161159dd79a075ab96a3010c1db2ffd5`.
+- The Adonia modules come from the adonia repo at commit `59f28bde92c5fd3482e61b87689c1fcbf4eca296` (branch `feat/laughing-einstein-bn3znl`, which fixes the `api` provider typing and makes cookie sessions the default). Update them with `adonia add <module> --overwrite` without `--with-stubs`, so the app's adapted files stay.

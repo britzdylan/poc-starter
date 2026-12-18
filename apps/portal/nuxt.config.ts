@@ -9,6 +9,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiUrl: 'http://localhost:3333/api',
+      uploadsUrl: 'http://localhost:3333/uploads',
       websiteUrl: 'http://localhost:4321',
     },
   },

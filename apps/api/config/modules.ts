@@ -26,6 +26,10 @@ const modulesConfig: Record<string, { description: string; emits: string[] }> = 
     description: 'Email notification preferences',
     emits: [],
   },
+  avatar: {
+    description: 'Avatar upload and removal',
+    emits: [],
+  },
 }
 
 export default modulesConfig

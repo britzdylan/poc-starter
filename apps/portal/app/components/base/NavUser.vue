@@ -26,6 +26,8 @@ const { user, logout } = useAuth()
 const localePath = useLocalePath()
 const { t } = useI18n()
 
+const avatarSrc = computed(() => avatarUrl(user.value?.avatarKey))
+
 const initials = computed(() => {
     if (!user.value) return ''
     const first = user.value.firstName?.charAt(0) ?? ''
@@ -52,8 +54,8 @@ async function handleLogout() {
                     <SidebarMenuButton
 size="lg"
                         class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-                        <Avatar class="h-8 w-8 rounded-lg grayscale">
-                            <AvatarImage :src="''" :alt="fullName" />
+                        <Avatar class="h-8 w-8 rounded-lg">
+                            <AvatarImage :src="avatarSrc ?? ''" :alt="fullName" />
                             <AvatarFallback class="rounded-lg">
                                 {{ initials }}
                             </AvatarFallback>
@@ -73,7 +75,7 @@ class="w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg"
                     <DropdownMenuLabel class="p-0 font-normal">
                         <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                             <Avatar class="h-8 w-8 rounded-lg">
-                                <AvatarImage :src="''" :alt="fullName" />
+                                <AvatarImage :src="avatarSrc ?? ''" :alt="fullName" />
                                 <AvatarFallback class="rounded-lg">
                                     {{ initials }}
                                 </AvatarFallback>

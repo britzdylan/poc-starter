@@ -22,12 +22,22 @@ emitter.on('Auth:RequestPasswordReset', ({ user, token }) => {
   })
 })
 
-emitter.on('Auth:ResetPassword', ({ user }) => {
-  NotificationService.send('password_changed', ['email'], { user: toMailRecipient(user) })
+function sendPasswordChanged(user: User) {
+  NotificationService.send('password_changed', ['email', 'app'], {
+    userId: user.id,
+    user: toMailRecipient(user),
+  })
+}
+
+emitter.on('Auth:ResetPassword', ({ user }) => sendPasswordChanged(user))
+emitter.on('Account:UpdateUserPassword', sendPasswordChanged)
+
+emitter.on('Auth:ActivateUserAccount', (user) => {
+  NotificationService.send('welcome', ['app'], { userId: user.id })
 })
 
-emitter.on('Account:UpdateUserPassword', (user) => {
-  NotificationService.send('password_changed', ['email'], { user: toMailRecipient(user) })
+emitter.on('Account:ConfirmEmailChange', (user) => {
+  NotificationService.send('email_changed', ['app'], { userId: user.id, email: user.email })
 })
 
 emitter.on('Account:UpdateUserEmail', ({ user, newEmail }) => {

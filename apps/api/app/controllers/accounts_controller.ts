@@ -2,6 +2,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import AccountService from '#services/account_service'
 import AccountSettingsService from '#services/account_settings_service'
 import InboxService from '#services/inbox_service'
+import AvatarService from '#services/avatar_service'
 import { toUser } from '#adapters/map_user'
 import { toPublicUser } from '#modules/contracts/index'
 import { responseCodes } from '#codes/response_codes'
@@ -12,6 +13,7 @@ import {
   closeAccountValidator,
   confirmEmailChangeValidator,
   updateNotificationsValidator,
+  uploadAvatarValidator,
 } from '#validators/account'
 
 export default class AccountsController {
@@ -37,6 +39,21 @@ export default class AccountsController {
         data: toPublicUser(updated),
       })
     )
+  }
+
+  async uploadAvatar(ctx: HttpContext) {
+    const user = ctx.auth.getUserOrFail()
+    const { avatar } = await ctx.request.validateUsing(uploadAvatarValidator)
+    return ctx.response
+      .status(responseCodes.AVATAR_UPDATED.status)
+      .json(await ctx.respond(await AvatarService.replace(user.id, avatar)))
+  }
+
+  async removeAvatar(ctx: HttpContext) {
+    const user = ctx.auth.getUserOrFail()
+    return ctx.response
+      .status(responseCodes.AVATAR_REMOVED.status)
+      .json(await ctx.respond(await AvatarService.remove(user.id)))
   }
 
   async replaceEmail(ctx: HttpContext) {

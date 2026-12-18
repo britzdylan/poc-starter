@@ -34,6 +34,34 @@ export function useAccount() {
     }
   }
 
+  async function uploadAvatar(file: File): Promise<ApiResult<IUser>> {
+    loading.value = true
+    try {
+      const body = new FormData()
+      body.append('avatar', file)
+      const response = await api.post<ApiResponse<IUser>>(ROUTE_MAP.Avatar, body)
+      user.value = response.data
+      return toSuccessResult(response)
+    } catch (error) {
+      return fetchCatchHandler(error)
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function removeAvatar(): Promise<ApiResult<IUser>> {
+    loading.value = true
+    try {
+      const response = await api.delete<ApiResponse<IUser>>(ROUTE_MAP.Avatar)
+      user.value = response.data
+      return toSuccessResult(response)
+    } catch (error) {
+      return fetchCatchHandler(error)
+    } finally {
+      loading.value = false
+    }
+  }
+
   async function replaceEmail(payload: ReplaceEmailPayload): Promise<ApiResult<IUser>> {
     loading.value = true
     try {
@@ -118,6 +146,8 @@ export function useAccount() {
     loading: readonly(loading),
     emailPreferences: readonly(emailPreferences),
     updateProfile,
+    uploadAvatar,
+    removeAvatar,
     replaceEmail,
     confirmEmailChange,
     replacePassword,
