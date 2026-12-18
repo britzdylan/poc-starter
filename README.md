@@ -51,4 +51,4 @@ npm run db:seed
 ## Versions
 
 - `@vee-validate/zod` is overridden to zod 4. The portal wraps it in `app/utils/zodSchema.ts`.
-- The Adonia modules come from the adonia repo at commit `59f28bde92c5fd3482e61b87689c1fcbf4eca296` (branch `feat/laughing-einstein-bn3znl`, which fixes the `api` provider typing and makes cookie sessions the default). Update them with `adonia add <module> --overwrite` without `--with-stubs`, so the app's adapted files stay.
+- The Adonia modules come from the adonia repo at `main` at commit `59f28bde92c5fd3482e61b87689c1fcbf4eca296` (merged in adonia#6: the `api` provider typing fix and cookie sessions by default). Update them with `adonia add <module> --overwrite` without `--with-stubs`, so the app's adapted files stay.
